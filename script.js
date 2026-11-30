@@ -13,10 +13,16 @@ document.addEventListener("DOMContentLoaded", function () {
   function applyTheme(theme) {
     if (theme === "dark") {
       root.setAttribute("data-theme", "dark");
-      if (themeToggle) themeToggle.textContent = "☀️";
+      if (themeToggle) {
+        themeToggle.textContent = "☼";
+        themeToggle.setAttribute("aria-label", "Switch to light theme");
+      }
     } else {
       root.removeAttribute("data-theme");
-      if (themeToggle) themeToggle.textContent = "🌙";
+      if (themeToggle) {
+        themeToggle.textContent = "☾";
+        themeToggle.setAttribute("aria-label", "Switch to dark theme");
+      }
     }
     localStorage.setItem("site-theme", theme);
   }
